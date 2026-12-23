@@ -1,6 +1,6 @@
-import 'dart:io';
+import "dart:io";
 
-import 'package:static_shock/static_shock.dart';
+import "package:static_shock/static_shock.dart";
 
 Future<void> main(List<String> arguments) async {
   // Configure the static website generator.
@@ -20,8 +20,6 @@ Future<void> main(List<String> arguments) async {
     ))
     ..plugin(const PubPackagePlugin({
       "super_editor",
-      "super_editor_markdown",
-      "super_editor_quill",
       "super_text_layout",
       "attributed_text",
     }))
