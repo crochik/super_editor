@@ -1,8 +1,16 @@
-import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import "package:material_ui/material_ui.dart";
+import "package:url_launcher/url_launcher.dart";
+import "package:website/amber/amber_page.dart";
+import "package:website/byline/byline_page.dart";
+import "package:website/elemental/elemental_page.dart";
+import "package:website/elephant/elephant_page.dart";
+import "package:website/feather/feather_page.dart";
+import "package:website/spindle/spindle_page.dart";
+import "package:website/super_docs/super_docs_page.dart";
+import "package:website/super_messenger/super_messenger_page.dart";
 
 class Header extends StatelessWidget {
-  const Header({required this.displayCollapsedNavigation});
+  const Header({super.key, required this.displayCollapsedNavigation});
   final bool displayCollapsedNavigation;
 
   @override
@@ -15,7 +23,10 @@ class Header extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _buildLogo(),
-          if (!displayCollapsedNavigation) _buildNavBar(),
+          if (!displayCollapsedNavigation) ...[
+            const SizedBox(width: 16),
+            Flexible(child: _buildNavBar(context)),
+          ],
         ],
       ),
     );
@@ -23,25 +34,59 @@ class Header extends StatelessWidget {
 
   Widget _buildLogo() {
     return Image.asset(
-      'assets/images/logo.gif',
+      "assets/images/logo.gif",
       width: 188,
       height: 44,
     );
   }
 
-  Widget _buildNavBar() {
-    return const Row(
+  Widget _buildNavBar(BuildContext context) {
+    return const Wrap(
+      alignment: WrapAlignment.end,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 8,
+      runSpacing: 8,
       children: [
-        _Link(
-          url: 'https://github.com/superlistapp/super_editor',
-          child: Text('Github'),
+        _RouteLink(
+          routeName: ElementalPage.routeName,
+          child: Text("Elemental Demo"),
         ),
-        SizedBox(width: 8),
-        _Link(
-          url: 'https://github.com/superlistapp/super_editor/wiki',
-          child: Text('Docs'),
+        _RouteLink(
+          routeName: SuperMessengerPage.routeName,
+          child: Text("Super Messenger Demo"),
         ),
-        SizedBox(width: 16),
+        _RouteLink(
+          routeName: SpindlePage.routeName,
+          child: Text("Spindle Demo"),
+        ),
+        _RouteLink(
+          routeName: FeatherPage.routeName,
+          child: Text("Feather Demo"),
+        ),
+        _RouteLink(
+          routeName: SuperDocsPage.routeName,
+          child: Text("Super Docs Demo"),
+        ),
+        _RouteLink(
+          routeName: BylinePage.routeName,
+          child: Text("Byline Demo"),
+        ),
+        _RouteLink(
+          routeName: AmberPage.routeName,
+          child: Text("Amber Demo"),
+        ),
+        _RouteLink(
+          routeName: ElephantPage.routeName,
+          child: Text("Elephant Demo"),
+        ),
+        _Link(
+          url: "https://github.com/superlistapp/super_editor",
+          child: Text("Github"),
+        ),
+        _Link(
+          url: "https://github.com/superlistapp/super_editor/wiki",
+          child: Text("Docs"),
+        ),
         _DownloadButton(),
       ],
     );
@@ -50,6 +95,7 @@ class Header extends StatelessWidget {
 
 class DrawerLayout extends StatefulWidget {
   const DrawerLayout({
+    super.key,
     required this.isNavigationCollapsed,
     required this.child,
   });
@@ -58,11 +104,11 @@ class DrawerLayout extends StatefulWidget {
   final Widget child;
 
   @override
-  _DrawerLayoutState createState() => _DrawerLayoutState();
+  State<DrawerLayout> createState() => _DrawerLayoutState();
 }
 
 class _DrawerLayoutState extends State<DrawerLayout> {
-  bool _open = false;
+  var _open = false;
 
   void _toggle() {
     setState(() {
@@ -72,7 +118,7 @@ class _DrawerLayoutState extends State<DrawerLayout> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery.sizeOf(context);
 
     if (!widget.isNavigationCollapsed) {
       _open = false;
@@ -117,25 +163,73 @@ class _DrawerLayoutState extends State<DrawerLayout> {
                   Align(
                     alignment: Alignment.topLeft,
                     child: Image.asset(
-                      'assets/images/logo_light_bg.gif',
+                      "assets/images/logo_light_bg.gif",
                       width: 188,
                       height: 44,
                     ),
                   ),
-                  const Column(
+                  Column(
                     children: [
-                      SizedBox(height: 16),
-                      _Link(
-                        url: 'https://github.com/superlistapp/super_editor',
-                        child: Text('Github'),
+                      const SizedBox(height: 16),
+                      _RouteLink(
+                        routeName: ElementalPage.routeName,
+                        onBeforeNavigate: _toggle,
+                        child: const Text("Elemental Demo"),
                       ),
-                      SizedBox(height: 8),
-                      _Link(
-                        url: 'https://github.com/superlistapp/super_editor/wiki',
-                        child: Text('Docs'),
+                      const SizedBox(height: 8),
+                      _RouteLink(
+                        routeName: SuperMessengerPage.routeName,
+                        onBeforeNavigate: _toggle,
+                        child: const Text("Super Messenger Demo"),
                       ),
-                      SizedBox(height: 16),
-                      _DownloadButton(),
+                      const SizedBox(height: 8),
+                      _RouteLink(
+                        routeName: SpindlePage.routeName,
+                        onBeforeNavigate: _toggle,
+                        child: const Text("Spindle Demo"),
+                      ),
+                      const SizedBox(height: 8),
+                      _RouteLink(
+                        routeName: FeatherPage.routeName,
+                        onBeforeNavigate: _toggle,
+                        child: const Text("Feather Demo"),
+                      ),
+                      const SizedBox(height: 8),
+                      _RouteLink(
+                        routeName: SuperDocsPage.routeName,
+                        onBeforeNavigate: _toggle,
+                        child: const Text("Super Docs Demo"),
+                      ),
+                      const SizedBox(height: 8),
+                      _RouteLink(
+                        routeName: BylinePage.routeName,
+                        onBeforeNavigate: _toggle,
+                        child: const Text("Byline Demo"),
+                      ),
+                      const SizedBox(height: 8),
+                      _RouteLink(
+                        routeName: AmberPage.routeName,
+                        onBeforeNavigate: _toggle,
+                        child: const Text("Amber Demo"),
+                      ),
+                      const SizedBox(height: 8),
+                      _RouteLink(
+                        routeName: ElephantPage.routeName,
+                        onBeforeNavigate: _toggle,
+                        child: const Text("Elephant Demo"),
+                      ),
+                      const SizedBox(height: 8),
+                      const _Link(
+                        url: "https://github.com/superlistapp/super_editor",
+                        child: Text("Github"),
+                      ),
+                      const SizedBox(height: 8),
+                      const _Link(
+                        url: "https://github.com/superlistapp/super_editor/wiki",
+                        child: Text("Docs"),
+                      ),
+                      const SizedBox(height: 16),
+                      const _DownloadButton(),
                     ],
                   ),
                 ],
@@ -158,6 +252,39 @@ class _DrawerLayoutState extends State<DrawerLayout> {
   }
 }
 
+class _RouteLink extends StatelessWidget {
+  const _RouteLink({
+    required this.routeName,
+    required this.child,
+    this.onBeforeNavigate,
+  });
+
+  final String routeName;
+  final Widget child;
+  final VoidCallback? onBeforeNavigate;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: () {
+        onBeforeNavigate?.call();
+        Navigator.of(context).pushNamed(routeName);
+      },
+      style: ButtonStyle(
+        foregroundColor: WidgetStateProperty.all(Colors.white),
+        minimumSize: WidgetStateProperty.all(const Size(72, 48)),
+        textStyle: WidgetStateProperty.all(
+          const TextStyle(
+            fontFamily: "Aeonik",
+            fontSize: 16,
+          ),
+        ),
+      ),
+      child: child,
+    );
+  }
+}
+
 class _Link extends StatelessWidget {
   const _Link({required this.url, required this.child});
   final String url;
@@ -168,11 +295,11 @@ class _Link extends StatelessWidget {
     return TextButton(
       onPressed: () => launchUrl(Uri.parse(url)),
       style: ButtonStyle(
-        foregroundColor: MaterialStateProperty.all(Colors.white),
-        minimumSize: MaterialStateProperty.all(const Size(72, 48)),
-        textStyle: MaterialStateProperty.all(
+        foregroundColor: WidgetStateProperty.all(Colors.white),
+        minimumSize: WidgetStateProperty.all(const Size(72, 48)),
+        textStyle: WidgetStateProperty.all(
           const TextStyle(
-            fontFamily: 'Aeonik',
+            fontFamily: "Aeonik",
             fontSize: 16,
           ),
         ),
@@ -189,13 +316,13 @@ class _DownloadButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialButton(
       color: const Color(0xFFFAE74F),
-      onPressed: () => launchUrl(Uri.parse('https://pub.dev/packages/super_editor')),
+      onPressed: () => launchUrl(Uri.parse("https://pub.dev/packages/super_editor")),
       padding: const EdgeInsets.symmetric(horizontal: 32),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(64)),
       height: 52,
       elevation: 0,
       child: const Text(
-        'pub.dev',
+        "pub.dev",
         style: TextStyle(
           fontWeight: FontWeight.bold,
           fontSize: 16,
